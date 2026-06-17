@@ -13,6 +13,7 @@ TRAIN="${TRAIN:-1}"
 EVAL="${EVAL:-1}"
 SAVE_EVAL_IMAGES="${SAVE_EVAL_IMAGES:-0}"
 PIP_INDEX_URL="${PIP_INDEX_URL:-https://pypi.org/simple}"
+PYTORCH_CUDA="${PYTORCH_CUDA:-cu128}"
 
 cd "${PROJECT_DIR}"
 
@@ -27,6 +28,9 @@ python -m pip install --upgrade pip
 
 echo "[AquaSAGE] Installing training dependencies"
 python -m pip install -i "${PIP_INDEX_URL}" -r requirements-train.txt
+
+echo "[AquaSAGE] Installing PyTorch wheel for ${PYTORCH_CUDA}"
+python -m pip install --upgrade torch torchvision torchaudio --index-url "https://download.pytorch.org/whl/${PYTORCH_CUDA}"
 
 echo "[AquaSAGE] Installing Mamba GPU dependencies"
 if ! python -m pip install -i "${PIP_INDEX_URL}" causal-conv1d mamba-ssm --no-build-isolation; then
