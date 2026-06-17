@@ -1,0 +1,13 @@
+data:
+  root: /root/autodl-tmp/datasets/AquaSAGE-UIEB
+  paired: true
+  val_input: val/input
+  val_target: val/target
+model:
+  channels: 48
+  stages: 4
+  pyramid_levels: 3
+  attention_heads: 4
+  window_size: 8
+  ssm_backend: mamba
+  require_mamba: true

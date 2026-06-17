@@ -1,0 +1,33 @@
+seed: 42
+device: auto
+data:
+  root: /root/autodl-tmp/datasets/UIE
+  paired: true
+  train_input: train/input
+  train_target: train/target
+  val_input: val/input
+  val_target: val/target
+  image_size: 256
+  num_workers: 4
+model:
+  channels: 48
+  stages: 4
+  pyramid_levels: 3
+  attention_heads: 4
+  window_size: 8
+  ssm_backend: mamba
+  require_mamba: true
+training:
+  epochs: 120
+  batch_size: 8
+  lr: 0.0002
+  weight_decay: 0.000001
+  amp: true
+  grad_accum_steps: 1
+  save_dir: /root/autodl-tmp/AquaSAGE-runs
+loss:
+  l1: 1.0
+  ssim: 0.25
+  laplacian: 0.25
+  edge: 0.15
+  color: 0.1

@@ -1,0 +1,7 @@
+device: auto
+weights: weights/aquasage_best.pt
+mode: auto
+max_side: 1600
+tile_size: 512
+tile_overlap: 64
+return_metrics: true

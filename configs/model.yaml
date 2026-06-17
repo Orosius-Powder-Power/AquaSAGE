@@ -1,0 +1,10 @@
+model:
+  name: AquaSAGENet
+  channels: 48
+  stages: 4
+  pyramid_levels: 3
+  attention_heads: 4
+  window_size: 8
+  ssm_backend: mamba
+  require_mamba: false
+  use_checkpoint: false

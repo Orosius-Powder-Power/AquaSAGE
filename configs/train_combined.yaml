@@ -1,0 +1,33 @@
+seed: 42
+device: auto
+data:
+  root: /root/autodl-tmp/datasets/AquaSAGE-Combined
+  paired: true
+  train_input: train/input
+  train_target: train/target
+  val_input: val/input
+  val_target: val/target
+  image_size: 320
+  num_workers: 8
+model:
+  channels: 64
+  stages: 4
+  pyramid_levels: 3
+  attention_heads: 4
+  window_size: 8
+  ssm_backend: mamba
+  require_mamba: true
+training:
+  epochs: 180
+  batch_size: 6
+  lr: 0.00015
+  weight_decay: 0.000001
+  amp: true
+  grad_accum_steps: 2
+  save_dir: /root/autodl-tmp/AquaSAGE-runs/combined
+loss:
+  l1: 1.0
+  ssim: 0.3
+  laplacian: 0.3
+  edge: 0.2
+  color: 0.12
